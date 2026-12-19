@@ -1,0 +1,17 @@
+# Secretos y entorno local (nunca subir al repositorio)
+backend/.env
+backend/.venv/
+backend/data/
+backend/.pytest_cache/
+**/__pycache__/
+*.pyc
+
+# Frontend (además de frontend/.gitignore)
+frontend/node_modules/
+frontend/.next/
+frontend/.env.local
+frontend/*.tsbuildinfo
+
+# Sistema
+Thumbs.db
+.DS_Store

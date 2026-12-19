@@ -1,0 +1,63 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  --font-display: Georgia, Cambria, "Times New Roman", serif;
+
+  --color-cream-50: #faf8f2;
+  --color-cream-100: #f4f0e6;
+  --color-cream-200: #e9e2d2;
+  --color-cream-300: #d8ceb8;
+
+  --color-brand-50: #eef5ef;
+  --color-brand-100: #dcebdd;
+  --color-brand-200: #b9d6bc;
+  --color-brand-500: #2b7a49;
+  --color-brand-600: #1f6b3b;
+  --color-brand-700: #185a32;
+  --color-brand-800: #134a29;
+  --color-brand-900: #0f3b21;
+}
+
+:root {
+  color-scheme: light;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-cream-50);
+  color: #1c1917;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+button,
+a,
+input,
+select,
+textarea {
+  -webkit-tap-highlight-color: transparent;
+}
+
+::selection {
+  background: var(--color-brand-100);
+  color: var(--color-brand-900);
+}
+
+/* Scrollbar discreto en escritorio */
+@media (min-width: 1024px) {
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: #d6d3d1 transparent;
+  }
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+}
