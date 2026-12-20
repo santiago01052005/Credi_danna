@@ -15,3 +15,6 @@ frontend/*.tsbuildinfo
 # Sistema
 Thumbs.db
 .DS_Store
+
+# Secretos locales de despliegue
+.secrets/
