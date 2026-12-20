@@ -2,6 +2,18 @@
 
 Arquitectura: **PostgreSQL en Supabase** (solo base de datos) + **API FastAPI** y **web Next.js** como dos servicios web en Render. El dominio de Render da HTTPS gratis. El frontend habla únicamente con la API; nunca con Supabase.
 
+## Despliegue actual (piloto gratuito)
+
+- **Web:** https://danna-web-o6go.onrender.com
+- **API:** https://danna-api.onrender.com (`/api/health`)
+- **Supabase:** proyecto `aeppgrjkcmooefnfzyhq`, región Oregón (`us-west-2`), cadena Session pooler (solo en `backend/.env` local, ignorado por Git).
+- **Render:** proyecto `My project`, región Oregón, rama `main`, plan Free.
+  - API `danna-api` (Docker, root `backend`, health check `/api/health`, servicio `srv-dcjpe8ks728c739612tg`).
+  - Web `danna-web` (Node, root `frontend`, build `npm ci && npm run build`, start `npm start`, `NODE_VERSION=22`, servicio `srv-dcjpeu2fngtc73elfdlg`).
+- Variables ya aplicadas: API `CORS_ORIGINS=https://danna-web-o6go.onrender.com`; web `NEXT_PUBLIC_API_URL=https://danna-api.onrender.com/api`,`NODE_VERSION=22`.
+- `NEXT_PUBLIC_API_URL` se incrusta al compilar la web: si cambia, hay que redeployar.
+- En planes Free ambos servicios se duermen tras 15 min sin tráfico; la primera visita puede tardar ~1 min por cada servicio. El repositorio debe estar en privado (Render ya tiene acceso a `Credi_danna`).
+
 Costo estimado: Supabase gratis (plan Free) + Render Starter ≈ USD 7/mes por servicio (2 servicios). Con plan Free de Render se ahorra, pero los servicios se duermen a los 15 min sin uso y la primera visita del día tarda ~1 min.
 
 ## 1. Crear el proyecto en Supabase
@@ -81,6 +93,7 @@ Render despliega desde un repositorio. Crea un repositorio **privado** en GitHub
    | Variable | Valor |
    | --- | --- |
    | `NEXT_PUBLIC_API_URL` | `https://<tu-api>.onrender.com/api` |
+   | `NODE_VERSION` | `22` (Next 16 y Tailwind 4 requieren Node 20+) |
 
 4. Deploy. Si luego cambias `NEXT_PUBLIC_API_URL`, usa **Manual Deploy → Clear build cache & deploy** (o simplemente redeploy) para que se vuelva a compilar.
 
